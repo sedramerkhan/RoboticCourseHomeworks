@@ -15,10 +15,12 @@ Examples:
 - Capturing images
 - Increasing image quality
 - Analyzing images
+- LiDAR Node
+- Motor Node
 
 ## Q3. What is the difference between a publisher and a subscriber in ROS?
 
-- **Publisher:** sends data to a topic.
+- **Publisher:** sends data over a topic.
 - **Subscriber:** receives data from the topic.
 
 ## Q4. Which communication mechanism is more suitable for each of the following, Topic or Service? Explain why.
