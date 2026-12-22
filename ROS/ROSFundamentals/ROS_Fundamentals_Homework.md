@@ -1,4 +1,4 @@
-# ROS Homework
+# ROS Homework (Sedra Merkhan)
 
 ## Q1. What is ROS? Why do robotics engineers use it instead of developing everything from scratch?
 
