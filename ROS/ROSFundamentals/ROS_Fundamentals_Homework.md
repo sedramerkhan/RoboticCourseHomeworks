@@ -92,7 +92,7 @@ Nodes multicast presence/topic info on the network (Discovery).
 
 - **TCP:** makes receiving images slow, so the processing will be slow. It is slower because of the 3-way handshake (only once at the start of the connection) and the overhead to guarantee receiving the full data. There is a mechanism to check errors (acknowledgment), and if it fails then it retransmits.
 - **UDP:** will be faster, but data packets could be lost.
-- **Preferred:** UDP is better in this case, since it is faster and receiving full packets here has less priority.
+- **Preferred:** DDS with best-effort QoS. it's fast like UDP (which it runs on), lost frames aren't resent, and history depth 1 keeps only the latest image..
 
 ## Q11. Consider the following ROS system:
 
