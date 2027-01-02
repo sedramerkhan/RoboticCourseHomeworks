@@ -631,7 +631,7 @@ You are working with a robot equipped with a camera, LiDAR and IMU. Complete the
 | std_msgs/msg/Float32 | Carries a single 32-bit floating-point value | data (float32) |
 | geometry_msgs/msg/Twist | Carries linear and angular velocity commands | linear (Vector3: x, y, z), angular (Vector3: x, y, z) |
 | geometry_msgs/msg/Point | Represents a 3D point in space | x (float64), y (float64), z (float64) |
-| sensor_msgs/msg/LaserScan | Represents 2D planar LiDAR range measurements | header, angle_min, angle_max, angle_increment, range_min, range_max, ranges, intensities |
+| sensor_msgs/msg/LaserScan | Represents 2D planar LiDAR range measurements | header, angle_min, angle_max, angle_increment, time_increment, scan_time, range_min, range_max, ranges, intensities |
 | sensor_msgs/msg/Imu | IMU sensor readings (orientation, angular velocity, linear acceleration) | header, orientation (x, y, z, w), orientation_covariance, angular_velocity (x, y, z), angular_velocity_covariance, linear_acceleration (x, y, z), linear_acceleration_covariance |
 | sensor_msgs/msg/Image | Uncompressed 2D camera frame | header, height, width, encoding, is_bigendian, step, data |
 
@@ -900,7 +900,7 @@ It makes the nodes know each other. A node announces "I am here" to the multicas
 
 ### 13.4 Does DDS always use multicast to transfer actual topic messages? Explain.
 
-No. Multicast is mainly used for discovery (to say that the node is here). After the nodes are connected, the data is normally sent by unicast to the nodes subscribed to the topic, because their addresses are already known. Multicast can be used for data too, but it usually has to be configured.
+No. Multicast is mainly used for discovery (to say that the node is here). After the nodes are connected, the data can be sent by unicast or multicast, depending on the DDS implementation and its configuration. Unicast is common because the addresses are already known.
 
 ### 13.5 What could happen if the network blocks multicast traffic during default multicast-based discovery?
 
@@ -1322,4 +1322,4 @@ ros2 service call /reset std_srvs/srv/Empty "{}"
 
 #### 2. How does DDS support communication between the different components?
 
-DDS makes the nodes see each other and allows data transfer across topics, services and actions. The nodes find each other by multicast discovery, then the data is normally sent by unicast.
+The nodes find each other by multicast discovery, then the data is sent by unicast or multicast, depending on the DDS implementation and configuration.
